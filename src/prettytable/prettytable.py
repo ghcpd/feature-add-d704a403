@@ -2141,10 +2141,11 @@ class PrettyTable:
                     widths[index] = max(widths[index], self.min_width[fieldname])
 
                 if self._style == TableStyle.MARKDOWN:
-                    # Markdown divider needs the alignment marker (":") and
-                    # at least one hyphen per aligned side to be readable
+                    # Markdown dividers only need extra room for centered
+                    # columns so the `:-:` marker stays visible. Left/right
+                    # aligned columns can stay at the content width.
                     if self._align[fieldname] in ("l", "r"):
-                        min_width = 2
+                        min_width = 1
                     else:  # "c"
                         min_width = 3
                     widths[index] = max(min_width, widths[index])
