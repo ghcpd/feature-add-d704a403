@@ -2144,7 +2144,7 @@ class PrettyTable:
                     # Markdown divider needs the alignment marker (":") and
                     # at least one hyphen per aligned side to be readable
                     if self._align[fieldname] in ("l", "r"):
-                        min_width = 2
+                        min_width = 1
                     else:  # "c"
                         min_width = 3
                     widths[index] = max(min_width, widths[index])
